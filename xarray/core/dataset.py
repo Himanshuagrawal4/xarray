@@ -2874,6 +2874,14 @@ class Dataset(
         method, except this method does not require knowing the order of
         each array's dimensions.
 
+        .. warning::
+
+            Assigning to the result of ``isel`` can silently modify a copy
+            instead of the original dataset. To assign by position, index
+            the variable in the original dataset directly::
+
+                ds["temperature"][dict(x=[0, 2])] = -1
+
         Parameters
         ----------
         indexers : dict, optional
@@ -3100,6 +3108,14 @@ class Dataset(
         (e.g., '2000-01' to select all values in January 2000). It also means
         that slices are treated as inclusive of both the start and stop values,
         unlike normal Python indexing.
+
+        .. warning::
+
+            Assigning to the result of ``sel`` can silently modify a copy
+            instead of the original dataset. To assign by label, use
+            ``.loc`` on the variable in the original dataset::
+
+                ds["temperature"].loc[dict(x=["a", "c"])] = -1
 
         Parameters
         ----------

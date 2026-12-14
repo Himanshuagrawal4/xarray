@@ -1726,6 +1726,14 @@ class DataArray(
     ) -> Self:
         """Return a new DataArray selecting indexes along the specified dimension(s).
 
+        .. warning::
+
+            Assigning to the result of ``isel`` can silently modify a copy
+            instead of the original array. To assign by position, index
+            the original array directly::
+
+                da[dict(x=[0, 2])] = -1
+
         Parameters
         ----------
         indexers : dict, optional
@@ -1855,15 +1863,11 @@ class DataArray(
 
         .. warning::
 
-          Do not try to assign values when using any of the indexing methods
-          ``isel`` or ``sel``::
+            Assigning to the result of ``sel`` can silently modify a copy
+            instead of the original array. To assign by label, use
+            ``.loc`` on the original array::
 
-            da = xr.DataArray([0, 1, 2, 3], dims=["x"])
-            # DO NOT do this
-            da.isel(x=[0, 1, 2])[1] = -1
-
-          Assigning values with the chained indexing using ``.sel`` or
-          ``.isel`` fails silently.
+                da.loc[dict(x=["a", "c"])] = -1
 
         Parameters
         ----------
