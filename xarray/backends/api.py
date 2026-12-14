@@ -1619,8 +1619,11 @@ def open_mfdataset(
         class (a subclass of ``BackendEntrypoint``) can also be used.
     data_vars : {"minimal", "different", "all", None} or list of str, default: "all"
         These data variables will be concatenated together:
-          * "minimal": Only data variables in which the dimension already
-            appears are included.
+          * "minimal": Only concatenate variables that already contain the
+            concatenation dimension. For example, when concatenating along
+            ``time``, ``temperature(time, lat, lon)`` is concatenated and
+            ``elevation(lat, lon)`` is merged according to ``compat``, not
+            dropped. To select a subset of variables, use ``preprocess``.
           * "different": Data variables which are not equal (ignoring
             attributes) across all datasets are also concatenated (as well as
             all for which dimension already appears). Beware: this option may
